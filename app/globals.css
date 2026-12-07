@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body-src), system-ui, sans-serif;
+  --font-display: var(--font-display-src), system-ui, sans-serif;
+  --color-ink: #1a1330;
+  --color-plum: #261b45;
+  --color-marigold: #ffb627;
+  --color-mint: #4fe3c1;
+}
+
+body {
+  min-height: 100dvh;
+  color: #f2eefc;
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, rgba(255, 182, 39, 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgba(79, 227, 193, 0.1), transparent 60%),
+    #1a1330;
+  background-attachment: fixed;
+}
+
+@layer components {
+.inp {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.05);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  color: inherit;
+}
+.inp::placeholder { color: rgb(255 255 255 / 0.35); }
+}
+.inp:focus-visible, button:focus-visible { outline: 2px solid #ffb627; outline-offset: 2px; }
+
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet { animation: rise 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }

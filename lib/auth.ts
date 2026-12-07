@@ -1,0 +1,37 @@
+import { createHmac, timingSafeEqual } from "crypto";
+import { cookies } from "next/headers";
+import type { Who } from "./types";
+
+export const COOKIE = "mr_session";
+export const SESSION_MS = 60 * 60 * 1000; // login expires after 1 hour
+export const names: Record<Who, string> = {
+  a: process.env.NAME_A || "Me",
+  b: process.env.NAME_B || "Friend",
+};
+
+const sign = (v: string) => {
+  const secret = process.env.AUTH_SECRET || (process.env.NODE_ENV === "production" ? "" : "dev-secret-change-me");
+  if (!secret) throw new Error("AUTH_SECRET is not set");
+  return createHmac("sha256", secret).update(v).digest("hex");
+};
+const same = (x: string, y: string) =>
+  x.length === y.length && timingSafeEqual(Buffer.from(x), Buffer.from(y));
+
+export function makeToken(w: Who) {
+  const exp = Date.now() + SESSION_MS;
+  return `${w}.${exp}.${sign(`${w}.${exp}`)}`;
+}
+
+export function checkLogin(pw: string): Who | null {
+  if (process.env.PASSWORD_A && same(pw, process.env.PASSWORD_A)) return "a";
+  if (process.env.PASSWORD_B && same(pw, process.env.PASSWORD_B)) return "b";
+  return null;
+}
+
+export async function getUser(): Promise<Who | null> {
+  const t = (await cookies()).get(COOKIE)?.value;
+  if (!t) return null;
+  const [w, exp, s] = t.split(".");
+  if ((w !== "a" && w !== "b") || !exp || !s || Number(exp) < Date.now() || !same(s, sign(`${w}.${exp}`))) return null;
+  return w;
+}

@@ -1,0 +1,17 @@
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
+import "./globals.css";
+
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display-src" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body-src" });
+
+export const metadata: Metadata = { title: "Movie Night Ledger", description: "Our movies, our ratings." };
+export const viewport: Viewport = { themeColor: "#1a1330" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
