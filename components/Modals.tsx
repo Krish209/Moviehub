@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { Item, Result, Status, Who } from "@/lib/types";
-import { color, GenreChip, Heart, Score, SearchIcon, Star, XIcon } from "./Cards";
+import { color, GenreChip, Heart, PencilIcon, Score, SearchIcon, Star, XIcon } from "./Cards";
 
 type Names = Record<Who, string>;
 const fmtDate = (d: string) =>
@@ -126,8 +126,13 @@ export function Detail({ m, who, inList, onClose, onPatch, onEdit, onRemove, onA
               <button onClick={() => onPatch({ status: "watchlist" })} className={primary}><Heart className="size-4" />Move to watchlist</button>
               <button onClick={onRemove} className={danger}>Remove from watched</button>
             </>)}
-            {inList && <button onClick={onEdit} className={ghost}>Edit details</button>}
-          </div>
+            
+            {/*  edit button in modal */}
+            {/* {inList && (
+              <button onClick={onEdit} aria-label="Edit details" title="Edit details"
+                className="grid size-11 place-items-center rounded-xl border border-white/15 transition hover:bg-white/10"><PencilIcon className="size-5" /></button>
+            )} */}
+            </div>
         </div>
       </div>
     </Overlay>

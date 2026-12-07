@@ -15,6 +15,9 @@ export const Heart = ({ className }: IC) => (
 export const XIcon = ({ className }: IC) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
 );
+export const PencilIcon = ({ className }: IC) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4zM14 6l4 4" /></svg>
+);
 export const SearchIcon = ({ className }: IC) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
 );
@@ -46,10 +49,20 @@ export function Score({ w, label, v, big }: { w: Who; label: string; v: number |
 // "You" first, then the other person
 export function Ratings({ m, who, names }: { m: Item; who: Who; names: Record<Who, string> }) {
   const o: Who = who === "a" ? "b" : "a";
+  const cell = (w: Who, label: string) => {
+    const v = m.ratings[w];
+    return (
+      <div className="min-w-0 px-2 text-center">
+        <p className={`truncate text-[11px] font-medium ${w === "a" ? "text-marigold" : "text-mint"}`}>{label}</p>
+        <p className="mt-0.5 flex items-center justify-center gap-1 font-bold">
+          {v === null ? <span className="text-white/35">–</span> : <><Star className="size-3.5 text-yellow-300" />{v}</>}
+        </p>
+      </div>
+    );
+  };
   return (
-    <div className="grid grid-cols-2 gap-1.5">
-      <Score w={who} label="You" v={m.ratings[who]} />
-      <Score w={o} label={names[o]} v={m.ratings[o]} />
+    <div className="grid grid-cols-2 divide-x divide-white/10 rounded-xl bg-white/[0.06] py-2">
+      {cell(who, "You")}{cell(o, names[o])}
     </div>
   );
 }
@@ -63,8 +76,8 @@ export function PosterCard({ poster, title, year, score, tag, onClick, children 
         className="group relative block aspect-[2/3] w-full overflow-hidden rounded-2xl bg-plum ring-1 ring-white/10 transition duration-300 hover:ring-white/30">
         {poster ? (
           // eslint-disable-next-line @next/next/no-img-element
-          // <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-115 group-hover:blur-[0.5px] group-hover:brightness-70" /> // with blur effect
-          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-115 group-hover:brightness-60" />
+          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-110 group-hover:blur-[1px] group-hover:brightness-70" /> // with blur effect
+          // <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-110 group-hover:brightness-60" />
         ) : <span className="grid h-full place-items-center font-display text-6xl font-extrabold text-white/20">{title[0]}</span>}
         {score ? (
           <span className="absolute left-2 top-2 inline-flex origin-top-left items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-xs font-semibold backdrop-blur transition duration-300 group-hover:scale-110">
