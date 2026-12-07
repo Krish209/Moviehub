@@ -12,7 +12,7 @@ type ListKey = "popular" | "top" | "upcoming";
 type Lists = Record<ListKey, Result[] | null>;
 
 const TABS: [Tab, string][] = [["home", "Home"], ["movie", "Movies"], ["tv", "TV Shows"], ["anime", "Anime"]];
-const NOUN: Record<Tab, string> = { home: "", movie: " movies", tv: " TV shows", anime: " anime" };
+const NOUN: Record<Tab, string> = { home: "", movie: " Movies", tv: " TV Shows", anime: " Anime" };
 const JSON_H = { "Content-Type": "application/json" };
 const GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6";
 const IDLE_MS = 30 * 60 * 1000; // sign out after 30 minutes without activity
@@ -192,7 +192,7 @@ export default function Dashboard({ initial, who, names, dbOk }: { initial: Item
   }
 
   const title = (k: ListKey) =>
-    k === "popular" ? (home ? "Trending" : `Popular${NOUN[tab]}`) : k === "top" ? `Top rated${NOUN[tab]}` : "Upcoming";
+    k === "popular" ? (home ? "Trending" : `Popular${NOUN[tab]}`) : k === "top" ? `Top Rated${NOUN[tab]}` : `Upcoming${NOUN[tab]}`;
   const shown = cur ?? preview;
 
   return (

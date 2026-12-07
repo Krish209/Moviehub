@@ -63,7 +63,8 @@ export function PosterCard({ poster, title, year, score, tag, onClick, children 
         className="group relative block aspect-[2/3] w-full overflow-hidden rounded-2xl bg-plum ring-1 ring-white/10 transition duration-300 hover:ring-white/30">
         {poster ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-110 group-hover:blur-[0.5px] group-hover:brightness-75" />
+          // <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-115 group-hover:blur-[0.5px] group-hover:brightness-70" /> // with blur effect
+          <img src={poster} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-115 group-hover:brightness-60" />
         ) : <span className="grid h-full place-items-center font-display text-6xl font-extrabold text-white/20">{title[0]}</span>}
         {score ? (
           <span className="absolute left-2 top-2 inline-flex origin-top-left items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-xs font-semibold backdrop-blur transition duration-300 group-hover:scale-110">
