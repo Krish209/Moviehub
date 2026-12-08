@@ -5,8 +5,8 @@ import type { Who } from "./types";
 export const COOKIE = "mr_session";
 export const SESSION_MS = 60 * 60 * 1000; // login expires after 1 hour
 export const names: Record<Who, string> = {
-  a: process.env.NAME_A || "Me",
-  b: process.env.NAME_B || "Friend",
+  a: process.env.NAME_A || "Baby",
+  b: process.env.NAME_B || "Iqsa",
 };
 
 const sign = (v: string) => {

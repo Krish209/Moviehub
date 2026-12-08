@@ -223,7 +223,7 @@ export function Search({ have, onClose, onAdd }: {
           return (
             <div key={k} className="flex gap-3 rounded-2xl bg-white/[0.05] p-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {r.poster ? <img src={r.poster} alt="" className="h-28 w-[76px] shrink-0 rounded-xl object-cover" /> : <div className="h-28 w-[76px] shrink-0 rounded-xl bg-plum" />}
+              {r.poster ? <img src={r.poster} alt="" className="h-32 w-[82px] shrink-0 rounded-xl object-cover" /> : <div className="h-28 w-[76px] shrink-0 rounded-xl bg-plum" />}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold leading-snug">{r.title} {r.year ? <span className="font-normal text-white/50">({r.year})</span> : null}</p>
                 <p className="mt-0.5 flex items-center gap-2 text-xs text-white/55">
