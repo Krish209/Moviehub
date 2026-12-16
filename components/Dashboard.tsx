@@ -77,19 +77,19 @@ function UserMenu({ who, names, onLogout, showRatings, onToggleRatings, source, 
       <button onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
         className={`grid size-9 place-items-center rounded-full text-sm font-bold ring-2 ring-white/20 ${color[who].chip}`}>{names[who][0]}</button>
       {open && (
-        <div role="menu" className="absolute right-0 top-full z-50 w-56 pt-2">
+        <div role="menu" className="absolute right-0 top-full z-50 w-72 pt-2">
           <div className="rounded-2xl border border-white/10 bg-ink/95 p-2 shadow-2xl backdrop-blur-xl">
             <div className="px-3 py-2"><p className="text-xs text-white/50">Signed in as</p><p className="font-semibold">{names[who]}</p></div>
             <button role="switch" aria-checked={showRatings} onClick={onToggleRatings}
               className="flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-sm hover:bg-white/10">
-              <span>Show ratings and stats</span>
+              <span>Show ratings</span>
               <span className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${showRatings ? "bg-mint" : "bg-white/25"}`}>
                 <span className={`absolute top-0.5 size-4 rounded-full bg-white transition-all ${showRatings ? "left-[18px]" : "left-0.5"}`} />
               </span>
             </button>
-            <div className="px-3 py-2">
-              <p className="mb-1.5 text-sm">Rating source</p>
-              <div className="flex rounded-full bg-white/10 p-0.5 text-xs font-semibold">
+            <div className="flex items-center justify-between gap-3 px-3 py-2">
+              <p className="shrink-0 text-sm">Rating source</p>
+              <div className="flex w-32 shrink-0 rounded-full bg-white/10 p-0.5 text-xs font-semibold">
                 {(["tmdb", "imdb"] as Source[]).map((s) => (
                   <button key={s} onClick={() => onSource(s)} aria-pressed={source === s}
                     className={`flex-1 rounded-full py-1.5 transition ${source === s ? "bg-white text-ink" : "text-white/70 hover:text-white"}`}>{s === "tmdb" ? "TMDB" : "IMDb"}</button>

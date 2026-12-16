@@ -8,8 +8,8 @@ const IDS: Who[] = ["a", "b", "c", "d"];
 // a and b are the two friends who share the "Together" ledger. c and d are optional solo guests.
 export const MEMBERS: Who[] = ["a", "b"];
 export const names: Record<Who, string> = {
-  a: process.env.NAME_A || "Me",
-  b: process.env.NAME_B || "Friend",
+  a: process.env.NAME_A || "Baby",
+  b: process.env.NAME_B || "Iqsa",
   c: process.env.NAME_C || "Guest 1",
   d: process.env.NAME_D || "Guest 2",
 };
